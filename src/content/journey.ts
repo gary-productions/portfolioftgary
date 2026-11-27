@@ -25,12 +25,12 @@ export const journeyData: JourneyEntry[] = [
   },
   {
     period: "2022 — 2026",
-    title: "Computer Science & Engineering Studies",
+    title: "Information Technology Studies",
     organization: "KBTCOE — Khashaba Dadasaheb Jadhav College of Engineering",
     location: "Nashik, Maharashtra, India",
     type: "EDUCATION",
     highlights: [
-      "Bachelor of Engineering — Computer Science and Engineering.",
+      "Bachelor of Technology — Information Technology.",
       "Core curriculum in Algorithms, Data Structures, Operating Systems, and Distributed Computing.",
       "Specialized in full-stack web engineering, software architecture, and artificial intelligence.",
     ],
