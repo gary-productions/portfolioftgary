@@ -78,7 +78,12 @@ export const StudioFooter: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between border-t border-white/[0.08] pt-8 font-mono text-meta-xs">
-          <span>&copy; {siteConfig.established} OM PAWAR. ALL RIGHTS RESERVED.</span>
+          <div className="flex items-center gap-3">
+            <span className="flex h-6 w-6 items-center justify-center border border-white/20 bg-carbon text-silver-metallic text-sm font-bold select-none">
+              &#9818;
+            </span>
+            <span>&copy; {siteConfig.established} OM PAWAR. ALL RIGHTS RESERVED.</span>
+          </div>
           <span className="mt-2 sm:mt-0 text-silver-dark">
             BUILT WITH PRECISION &bull; MONOCHROME CORE &bull; THREE.JS
           </span>
