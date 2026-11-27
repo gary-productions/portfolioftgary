@@ -33,7 +33,7 @@ export const StudioHeader: React.FC = () => {
           {/* Logo / Brand Mark */}
           <Link
             href="#hero"
-            className="group flex flex-col focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
+            className="group flex flex-col shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
           >
             <span className="font-display text-sm sm:text-base font-extrabold uppercase tracking-tight text-white group-hover:text-chrome transition-colors">
               {siteConfig.shortName}
@@ -46,13 +46,13 @@ export const StudioHeader: React.FC = () => {
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Main Navigation"
-            className="hidden md:flex items-center gap-8"
+            className="hidden lg:flex items-center gap-6 xl:gap-8"
           >
             {siteConfig.navigation.map((item, idx) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative font-mono text-meta-xs uppercase tracking-widest text-muted hover:text-white transition-colors py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
+                className="group relative whitespace-nowrap font-mono text-meta-xs uppercase tracking-widest text-muted hover:text-white transition-colors py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
               >
                 <span className="text-[0.625rem] text-silver-metallic/60 mr-1.5">
                   0{idx + 1}.
@@ -80,7 +80,7 @@ export const StudioHeader: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden flex h-10 w-10 items-center justify-center border border-white/[0.12] text-white hover:border-white transition-colors"
+              className="lg:hidden flex h-11 w-11 items-center justify-center border border-white/[0.12] text-white hover:border-white transition-colors"
               aria-label={mobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -96,7 +96,7 @@ export const StudioHeader: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 z-40 flex flex-col bg-obsidian/95 backdrop-blur-xl pt-24 px-8 pb-12 md:hidden"
+          className="fixed inset-0 z-40 flex flex-col bg-obsidian/95 backdrop-blur-xl pt-24 px-8 pb-12 lg:hidden"
         >
           <div className="mb-8">
             <StatusPill label="AVAILABLE FOR COMMISSIONS" state="AVAILABLE" />

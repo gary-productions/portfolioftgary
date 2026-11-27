@@ -52,7 +52,7 @@ export const ProjectsSection: React.FC = () => {
                       {project.subtitle}
                     </p>
 
-                    <p className="font-sans text-sm sm:text-base text-muted leading-relaxed mb-8 max-w-xl">
+                    <p className="font-sans text-sm sm:text-base text-muted-light leading-relaxed mb-8 max-w-xl">
                       {project.tagline}
                     </p>
                   </div>
@@ -107,8 +107,8 @@ export const ProjectsSection: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="border-t border-white/[0.08] pt-3 font-mono text-[0.625rem] text-muted flex justify-between">
-                      <span>VERIFIED SPECIFICATION</span>
+                    <div className="border-t border-white/[0.08] pt-3 font-mono text-[0.625rem] text-muted-light flex justify-between">
+                      <span>{project.isPlaceholder ? "PLACEHOLDER BLUEPRINT" : "VERIFIED SPECIFICATION"}</span>
                       <span>{project.role}</span>
                     </div>
                   </div>

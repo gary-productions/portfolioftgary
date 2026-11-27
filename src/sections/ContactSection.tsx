@@ -7,15 +7,22 @@ import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Button } from "@/components/ui/Button";
-import { Mail, CheckCircle2, AlertCircle, ArrowUpRight, Send, Lock } from "lucide-react";
+import { Mail, CheckCircle2, AlertCircle, ArrowUpRight, Send, Lock, Copy } from "lucide-react";
+
+const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "";
 
 export const ContactSection: React.FC = () => {
+  const directEmail =
+    siteConfig.socials
+      .find((s) => s.platform === "Email")
+      ?.href.replace("mailto:", "") || "contact@ompawar.studio";
+
   const [formState, setFormState] = useState<{
     name: string;
     email: string;
     service: string;
     message: string;
-    honeypot: string; // Anti-spam trap
+    honeypot: string;
   }>({
     name: "",
     email: "",
@@ -24,20 +31,33 @@ export const ContactSection: React.FC = () => {
     honeypot: "",
   });
 
-  const [status, setStatus] = useState<"IDLE" | "TRANSMITTING" | "SUCCESS" | "ERROR">("IDLE");
+  const [status, setStatus] = useState<"IDLE" | "TRANSMITTING" | "SUCCESS" | "MAILTO_READY" | "ERROR">("IDLE");
   const [errorMessage, setErrorMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const formattedBody = `Name / Organization: ${formState.name}\nReply Email: ${formState.email}\nDomain: ${formState.service}\n\nScope:\n${formState.message}`;
+  const mailtoHref = `mailto:${directEmail}?subject=${encodeURIComponent(
+    `[INQUIRY // ${formState.service}] ${formState.name}`
+  )}&body=${encodeURIComponent(formattedBody)}`;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(formattedBody);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // 1. Anti-spam honeypot detection
     if (formState.honeypot) {
-      // Silently discard bot submissions
       setStatus("SUCCESS");
       return;
     }
 
-    // 2. Strict input validation
     if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
       setStatus("ERROR");
       setErrorMessage("All required fields must be populated.");
@@ -50,12 +70,32 @@ export const ContactSection: React.FC = () => {
       return;
     }
 
-    setStatus("TRANSMITTING");
+    if (CONTACT_ENDPOINT) {
+      setStatus("TRANSMITTING");
+      try {
+        const res = await fetch(CONTACT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: formState.name,
+            email: formState.email,
+            service: formState.service,
+            message: formState.message,
+          }),
+        });
+        if (!res.ok) throw new Error("Dispatch failed");
+        setStatus("SUCCESS");
+      } catch {
+        setStatus("ERROR");
+        setErrorMessage("Network transmission failed. Use direct email below.");
+      }
+      return;
+    }
 
-    // Simulate secure transmission (client-side mock; direct email fallback provided)
-    setTimeout(() => {
-      setStatus("SUCCESS");
-    }, 1000);
+    // Honest no-backend fallback: open pre-filled email client & copy brief
+    await handleCopy();
+    window.location.href = mailtoHref;
+    setStatus("MAILTO_READY");
   };
 
   return (
@@ -69,31 +109,31 @@ export const ContactSection: React.FC = () => {
               <Heading as="h2" variant="section" tone="white" className="mt-3 mb-6">
                 COMMISSION INQUIRIES
               </Heading>
-              <p className="font-sans text-base text-muted leading-relaxed mb-8">
-                Available for selective software engineering commissions, AI system architecture, and high-impact digital consulting.
+              <p className="font-sans text-base text-muted-light leading-relaxed mb-8">
+                Available for selective software engineering commissions, AI system architecture, and technical consulting.
               </p>
 
               {/* Direct Mail Channel Card */}
               <div className="border border-white/[0.08] bg-carbon p-6 mb-8 flex flex-col gap-2">
-                <span className="font-mono text-meta-xs text-muted uppercase tracking-widest">
+                <span className="font-mono text-meta-xs text-muted-light uppercase tracking-widest">
                   [ DIRECT TRANSMISSION ]
                 </span>
                 <a
-                  href={`mailto:${siteConfig.socials.find(s => s.platform === "Email")?.href.replace("mailto:", "") || "contact@ompawar.studio"}`}
-                  className="font-mono text-base font-semibold text-white hover:text-silver-metallic transition-colors flex items-center gap-2"
+                  href={`mailto:${directEmail}`}
+                  className="font-mono text-base font-semibold text-white hover:text-silver-metallic transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
                 >
                   <Mail size={16} />
-                  <span>contact@ompawar.studio</span>
+                  <span>{directEmail}</span>
                   <ArrowUpRight size={14} className="text-silver-dark" />
                 </a>
-                <span className="font-mono text-[0.625rem] text-muted">
-                  TYPICAL RESPONSE LATENCY: &lt; 24 HOURS
+                <span className="font-mono text-[0.6875rem] text-muted-light">
+                  DIRECT EMAIL CHANNEL // NO THIRD-PARTY TRACKERS
                 </span>
               </div>
 
               {/* Verified Network Links */}
               <div>
-                <span className="font-mono text-meta-xs text-muted uppercase tracking-widest block mb-3">
+                <span className="font-mono text-meta-xs text-muted-light uppercase tracking-widest block mb-3">
                   VERIFIED CHANNELS
                 </span>
                 <div className="flex flex-col gap-2 font-mono text-xs">
@@ -101,7 +141,7 @@ export const ContactSection: React.FC = () => {
                     <a
                       key={s.platform}
                       href={s.href}
-                      className="border border-white/[0.06] bg-obsidian p-3 text-silver-light hover:border-white/20 hover:text-white transition-colors flex items-center justify-between"
+                      className="border border-white/[0.06] bg-obsidian p-3 text-silver-light hover:border-white/20 hover:text-white transition-colors flex items-center justify-between focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
                     >
                       <span>{s.platform} {"//"} {s.label}</span>
                       <ArrowUpRight size={12} className="text-silver-dark" />
@@ -111,7 +151,7 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-12 pt-6 border-t border-white/[0.08] font-mono text-meta-xs text-muted">
+            <div className="mt-12 pt-6 border-t border-white/[0.08] font-mono text-meta-xs text-muted-light">
               LOC: {siteConfig.location} {"//"} STATUS: ACTIVE
             </div>
           </div>
@@ -121,33 +161,52 @@ export const ContactSection: React.FC = () => {
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-8">
               <span className="font-mono text-meta-xs text-silver-metallic uppercase tracking-widest font-semibold flex items-center gap-2">
                 <Lock size={12} />
-                <span>SECURE TRANSMISSION PROTOCOL</span>
+                <span>{CONTACT_ENDPOINT ? "DIRECT API TRANSMISSION" : "EMAIL DISPATCH COMPOSER"}</span>
               </span>
-              <span className="font-mono text-[0.625rem] text-muted">ESTD 2026</span>
+              <span className="font-mono text-[0.6875rem] text-muted-light">ESTD 2026</span>
             </div>
 
-            {status === "SUCCESS" ? (
+            {status === "SUCCESS" || status === "MAILTO_READY" ? (
               <div className="py-12 flex flex-col items-center text-center gap-4">
                 <div className="h-12 w-12 rounded-full border border-white/20 bg-obsidian text-white flex items-center justify-center">
                   <CheckCircle2 size={24} className="text-silver-metallic" />
                 </div>
                 <h3 className="font-display text-2xl font-bold uppercase text-white">
-                  TRANSMISSION RECEIVED
+                  {status === "SUCCESS" ? "TRANSMISSION RECEIVED" : "EMAIL CLIENT READY"}
                 </h3>
-                <p className="font-sans text-sm text-muted max-w-md">
-                  Thank you. Your message has been logged. Direct response will be dispatched within 24 hours.
+                <p className="font-sans text-sm text-muted-light max-w-md">
+                  {status === "SUCCESS"
+                    ? "Your inquiry has been transmitted. Expect a direct response."
+                    : `Your default mail client was invoked for ${directEmail}${copied ? " and your brief was copied to clipboard" : ""}.`}
                 </p>
+                {status === "MAILTO_READY" && (
+                  <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
+                    <a
+                      href={mailtoHref}
+                      className="font-mono text-meta-xs border border-white/20 bg-obsidian px-4 py-2 text-white hover:border-white transition-colors"
+                    >
+                      OPEN MAIL CLIENT AGAIN
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="font-mono text-meta-xs border border-white/10 bg-obsidian px-4 py-2 text-silver-light hover:text-white inline-flex items-center gap-1.5"
+                    >
+                      <Copy size={12} />
+                      <span>{copied ? "COPIED" : "COPY BRIEF"}</span>
+                    </button>
+                  </div>
+                )}
                 <button
                   type="button"
                   onClick={() => setStatus("IDLE")}
                   className="mt-4 font-mono text-meta-xs text-silver-light hover:text-white underline underline-offset-4"
                 >
-                  DISPATCH ANOTHER TRANSMISSION
+                  COMPOSE ANOTHER INQUIRY
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
-                {/* Honeypot Spam Field (Hidden) */}
                 <input
                   type="text"
                   name="honeypot"
@@ -168,7 +227,6 @@ export const ContactSection: React.FC = () => {
                   </div>
                 )}
 
-                {/* Name & Email Fields */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
                     <label htmlFor="name" className="font-mono text-meta-xs uppercase tracking-widest text-silver-light">
@@ -178,10 +236,10 @@ export const ContactSection: React.FC = () => {
                       id="name"
                       type="text"
                       required
-                      placeholder="e.g. Satoshi Nakamoto"
+                      placeholder="Your name or company"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="border border-white/[0.1] bg-obsidian px-4 py-3 font-mono text-xs text-white placeholder:text-muted focus:border-white focus:outline-none transition-colors"
+                      className="border border-white/[0.12] bg-obsidian px-4 py-3 font-mono text-xs text-white placeholder:text-muted-light focus:border-white focus:outline-none transition-colors"
                     />
                   </div>
 
@@ -196,12 +254,11 @@ export const ContactSection: React.FC = () => {
                       placeholder="name@domain.com"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      className="border border-white/[0.1] bg-obsidian px-4 py-3 font-mono text-xs text-white placeholder:text-muted focus:border-white focus:outline-none transition-colors"
+                      className="border border-white/[0.12] bg-obsidian px-4 py-3 font-mono text-xs text-white placeholder:text-muted-light focus:border-white focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
 
-                {/* Service Dimension Selector */}
                 <div className="flex flex-col gap-2">
                   <label htmlFor="service" className="font-mono text-meta-xs uppercase tracking-widest text-silver-light">
                     PRIMARY COMMISSION DOMAIN
@@ -210,19 +267,18 @@ export const ContactSection: React.FC = () => {
                     id="service"
                     value={formState.service}
                     onChange={(e) => setFormState({ ...formState, service: e.target.value })}
-                    className="border border-white/[0.1] bg-obsidian px-4 py-3 font-mono text-xs text-white focus:border-white focus:outline-none transition-colors"
+                    className="border border-white/[0.12] bg-obsidian px-4 py-3 font-mono text-xs text-white focus:border-white focus:outline-none transition-colors"
                   >
                     <option value="FULL_STACK">FULL-STACK SYSTEMS ARCHITECTURE</option>
-                    <option value="AI_SYSTEMS">AI AGENTS & APPLIED INTELLIGENCE</option>
-                    <option value="INTERACTIVE_3D">INTERACTIVE 3D & WEBGL GRAPHICS</option>
+                    <option value="AI_SYSTEMS">AI AGENTS &amp; APPLIED INTELLIGENCE</option>
+                    <option value="INTERACTIVE_3D">INTERACTIVE 3D &amp; WEBGL GRAPHICS</option>
                     <option value="ADVISORY">TECHNICAL ENGINEERING ADVISORY</option>
                   </select>
                 </div>
 
-                {/* Message Field */}
                 <div className="flex flex-col gap-2">
                   <label htmlFor="message" className="font-mono text-meta-xs uppercase tracking-widest text-silver-light">
-                    PROJECT SCOPE & OBJECTIVE *
+                    PROJECT SCOPE &amp; OBJECTIVE *
                   </label>
                   <textarea
                     id="message"
@@ -231,11 +287,10 @@ export const ContactSection: React.FC = () => {
                     placeholder="Describe your technical architecture requirements, timelines, and scope..."
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    className="border border-white/[0.1] bg-obsidian px-4 py-3 font-mono text-xs text-white placeholder:text-muted focus:border-white focus:outline-none transition-colors resize-none"
+                    className="border border-white/[0.12] bg-obsidian px-4 py-3 font-mono text-xs text-white placeholder:text-muted-light focus:border-white focus:outline-none transition-colors resize-none"
                   />
                 </div>
 
-                {/* Submit Action */}
                 <div className="pt-2">
                   <Button
                     type="submit"
@@ -248,7 +303,7 @@ export const ContactSection: React.FC = () => {
                       <span>DISPATCHING...</span>
                     ) : (
                       <span className="flex items-center gap-2">
-                        <span>TRANSMIT COMMISSION</span>
+                        <span>{CONTACT_ENDPOINT ? "TRANSMIT INQUIRY" : "COMPOSE DIRECT EMAIL"}</span>
                         <Send size={14} />
                       </span>
                     )}

@@ -39,6 +39,12 @@ export const HeroSection: React.FC = () => {
         <Stage3D />
       </div>
 
+      {/* Subtle Legibility Scrim over 3D highlights on narrow viewports */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[25] bg-gradient-to-r from-obsidian/80 via-obsidian/45 to-transparent lg:from-obsidian/65 lg:via-transparent"
+      />
+
       {/* 3. Foreground Studio UI & Editorial Content (Z-30) */}
       <div className="pointer-events-none relative z-30 mx-auto flex h-full w-full max-w-7xl flex-1 flex-col justify-between px-5 sm:px-8 lg:px-12">
         {/* Top Eyebrow Strip */}

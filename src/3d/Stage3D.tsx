@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { KingScene } from "./KingScene";
 import { StaticFallback } from "./StaticFallback";
@@ -9,7 +9,9 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 export const Stage3D: React.FC = () => {
   const reducedMotion = useReducedMotion();
   const [webGLSupported, setWebGLSupported] = useState<boolean | null>(null);
+  const [contextLost, setContextLost] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Check WebGL availability safely
   useEffect(() => {
@@ -34,8 +36,29 @@ export const Stage3D: React.FC = () => {
     return () => document.removeEventListener("visibilitychange", handleVisibility);
   }, []);
 
-  // WebGL disabled or failed -> fallback to high-res static render
-  if (webGLSupported === false) {
+  // Clean up context-loss listeners on unmount
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      setContextLost(true);
+    };
+    const onRestored = () => {
+      setContextLost(false);
+    };
+
+    el.addEventListener("webglcontextlost", onLost);
+    el.addEventListener("webglcontextrestored", onRestored);
+    return () => {
+      el.removeEventListener("webglcontextlost", onLost);
+      el.removeEventListener("webglcontextrestored", onRestored);
+    };
+  }, [isVisible]);
+
+  // WebGL disabled, failed, or context lost -> fallback to high-res static render
+  if (webGLSupported === false || contextLost) {
     return <StaticFallback />;
   }
 
@@ -45,10 +68,10 @@ export const Stage3D: React.FC = () => {
         {isVisible && (
           <Canvas
             shadows
-            dpr={[1, 1.75]} // Cap DPR to 1.75 for peak retina sharpness without fill-rate waste
+            dpr={[1, 1.5]} // Cap DPR at 1.5 for mobile thermal efficiency & retina sharpness
             camera={{
-              position: [0, 1.9, 11.5],
-              fov: 32, // Telephoto perspective matching studio reference
+              position: [0, 2.2, 13.2],
+              fov: 32,
               near: 0.1,
               far: 100,
             }}
@@ -58,6 +81,16 @@ export const Stage3D: React.FC = () => {
               alpha: false,
               stencil: false,
               depth: true,
+            }}
+            onCreated={({ gl }) => {
+              canvasRef.current = gl.domElement;
+              gl.domElement.addEventListener("webglcontextlost", (e) => {
+                e.preventDefault();
+                setContextLost(true);
+              });
+              gl.domElement.addEventListener("webglcontextrestored", () => {
+                setContextLost(false);
+              });
             }}
             className="h-full w-full"
           >

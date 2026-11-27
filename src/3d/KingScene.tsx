@@ -17,10 +17,11 @@ export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) =
   const { viewport } = useThree();
 
   // Responsive offset: on desktop, place king in the right portion to balance the editorial headlines;
-  // on tablet/mobile, center it cleanly.
+  // on tablet/mobile, center it cleanly with headroom below the fixed header.
   const isDesktop = viewport.width > 7.5;
-  const targetXOffset = isDesktop ? 1.4 : 0;
-  const targetScale = isDesktop ? 0.90 : Math.min(viewport.width / 8.5, 0.82);
+  const targetXOffset = isDesktop ? 1.5 : 0;
+  const targetYOffset = isDesktop ? -0.15 : -0.1;
+  const targetScale = isDesktop ? 0.84 : Math.min(viewport.width / 9.2, 0.72);
 
   const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
 
@@ -70,7 +71,7 @@ export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) =
 
       // Scroll-linked transition: subtle scale and rotation recede as user leaves hero
       const scrollFactor = Math.min(scrollY / 800, 1);
-      kingGroupRef.current.position.y = -scrollFactor * 0.6;
+      kingGroupRef.current.position.y = targetYOffset - scrollFactor * 0.6;
       kingGroupRef.current.position.z = -scrollFactor * 1.8;
       const currentScale = targetScale * (1 - scrollFactor * 0.12);
       kingGroupRef.current.scale.set(currentScale, currentScale, currentScale);
@@ -78,7 +79,7 @@ export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) =
     } else {
       // Reduced motion: static dignified frontal pose
       kingGroupRef.current.rotation.set(0, 0, 0);
-      kingGroupRef.current.position.set(targetXOffset, 0, 0);
+      kingGroupRef.current.position.set(targetXOffset, targetYOffset, 0);
       kingGroupRef.current.scale.set(targetScale, targetScale, targetScale);
     }
   });

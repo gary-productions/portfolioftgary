@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useEffect } from "react";
 import * as THREE from "three";
 
 interface ProceduralKingProps {
@@ -9,7 +9,7 @@ interface ProceduralKingProps {
 
 export const ProceduralKing: React.FC<ProceduralKingProps> = ({ material }) => {
   // Build hand-tuned LatheGeometry curve matching the reference image profile
-  const { latheGeometry, crossMesh } = useMemo(() => {
+  const { latheGeometry, collarGeometry, crossMesh } = useMemo(() => {
     const points: THREE.Vector2[] = [];
 
     // Base footing (y=0 to y=0.55) - weighted rounded pedestal
@@ -61,24 +61,20 @@ export const ProceduralKing: React.FC<ProceduralKingProps> = ({ material }) => {
     const lathe = new THREE.LatheGeometry(points, 96);
     lathe.computeVertexNormals();
 
+    // Crisp specular collar ring for edge highlight definition
+    const collar = new THREE.TorusGeometry(0.59, 0.032, 16, 64);
+
     // Cross Finial (Patonce architectural cross with flared arms)
     const crossGroup = new THREE.Group();
-    
-    // Vertical post
-    const vPost = new THREE.Mesh(
-      new THREE.BoxGeometry(0.16, 0.52, 0.10)
-    );
+
+    const vPost = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.52, 0.10));
     vPost.position.set(0, 3.80, 0);
     crossGroup.add(vPost);
 
-    // Horizontal bar
-    const hBar = new THREE.Mesh(
-      new THREE.BoxGeometry(0.44, 0.16, 0.10)
-    );
+    const hBar = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.15, 0.10));
     hBar.position.set(0, 3.86, 0);
     crossGroup.add(hBar);
 
-    // Beveled cross tips
     const topTip = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.08, 0.12));
     topTip.position.set(0, 4.10, 0);
     crossGroup.add(topTip);
@@ -91,13 +87,13 @@ export const ProceduralKing: React.FC<ProceduralKingProps> = ({ material }) => {
     rightTip.position.set(0.24, 3.86, 0);
     crossGroup.add(rightTip);
 
-    // Center jewel / boss
     const boss = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 16));
     boss.position.set(0, 3.86, 0);
     crossGroup.add(boss);
 
     return {
       latheGeometry: lathe,
+      collarGeometry: collar,
       crossMesh: crossGroup,
     };
   }, []);
@@ -116,6 +112,22 @@ export const ProceduralKing: React.FC<ProceduralKingProps> = ({ material }) => {
     });
   }, [material]);
 
+  // Explicit GPU memory disposal on unmount
+  useEffect(() => {
+    return () => {
+      latheGeometry.dispose();
+      collarGeometry.dispose();
+      crossMesh.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) {
+          (child as THREE.Mesh).geometry.dispose();
+        }
+      });
+      if (!material) {
+        chromeMaterial.dispose();
+      }
+    };
+  }, [latheGeometry, collarGeometry, crossMesh, chromeMaterial, material]);
+
   return (
     <group position={[0, 0, 0]}>
       {/* Main Lathe Body */}
@@ -126,10 +138,19 @@ export const ProceduralKing: React.FC<ProceduralKingProps> = ({ material }) => {
         receiveShadow
       />
 
+      {/* Specular Neck Collar Ring */}
+      <mesh
+        geometry={collarGeometry}
+        material={chromeMaterial}
+        position={[0, 2.78, 0]}
+        rotation={[Math.PI / 2, 0, 0]}
+        castShadow
+      />
+
       {/* Cross Finial */}
       <primitive object={crossMesh}>
-        {crossMesh.children.map((child: any, idx: number) => {
-          child.material = chromeMaterial;
+        {crossMesh.children.map((child) => {
+          (child as THREE.Mesh).material = chromeMaterial;
           child.castShadow = true;
           return null;
         })}
