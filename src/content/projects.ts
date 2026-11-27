@@ -98,117 +98,124 @@ export const projectsData: ProjectCaseStudy[] = [
     isPlaceholder: false,
   },
   {
-    id: "project-ai-pipeline",
-    slug: "gemini-agent-intelligence",
+    id: "project-roar-extreme",
+    slug: "roar-extreme",
     index: "02",
-    title: "AUTONOMOUS AGENT ORCHESTRATOR",
-    subtitle: "Multi-Agent Decision Pipeline & Tool Execution Engine",
-    category: "AI SYSTEMS",
-    year: "2026",
-    stack: ["TypeScript", "Node.js", "Google GenAI SDK", "PostgreSQL", "Docker"],
-    role: "AI Systems Engineer",
-    tagline:
-      "Structured architectural blueprint for multi-step LLM reasoning, schema-validated tool execution, and verification gates.",
-    context:
-      "[TODO: verified project context and deployment environment from user]",
-    problem:
-      "Single-turn LLM calls produce ungrounded outputs and cannot reliably recover from tool execution failures or verify multi-step state changes.",
-    constraints: [
-      "[TODO: verified latency, cost, or compliance constraints from user]",
-      "All model tool invocations must be schema-validated before touching persistent state.",
-    ],
-    architecture:
-      "Event-driven state machine separating planner, sandboxed tool worker, and verification auditor roles with persistent checkpoint state.",
-    architectureDecisions: [
-      "Strict JSON schema enforcement at model boundaries to prevent malformed tool payloads.",
-      "Goal-backward verification checks before committing step transitions.",
-    ],
-    tradeOffs: [
-      "Explicit verification passes add round-trip latency in exchange for deterministic state integrity.",
-    ],
-    implementationHighlights: [
-      "Typed tool contract registry with bounded retry and failure classification.",
-      "Checkpoint state persistence enabling deterministic resume after transient errors.",
-    ],
-    approach: [
-      "Structured schema enforcement on all model outputs with calibrated confidence thresholds.",
-      "Sandboxed tool execution harness preventing command injection and unintended side effects.",
-      "Goal-backward verification loops that audit state deltas before marking steps complete.",
-    ],
-    outcome:
-      "[TODO: verified production outcome and measured benchmarks from user]",
-    whatIDoDifferently:
-      "[TODO: verified post-mortem reflection from user]",
-    diagramSteps: [
-      { code: "01", label: "PLANNER", detail: "Task Graph & Schema Contract" },
-      { code: "02", label: "TOOL WORKER", detail: "Sandboxed Execution" },
-      { code: "03", label: "AUDITOR", detail: "State Delta Verification" },
-      { code: "04", label: "CHECKPOINT", detail: "Durable WAL Commit" },
-    ],
-    metrics: [
-      { label: "VERIFIED METRIC 01", value: "[TODO]" },
-      { label: "VERIFIED METRIC 02", value: "[TODO]" },
-    ],
-    githubUrl: "#",
-    liveUrl: "#",
-    isPlaceholder: true,
-    placeholderNote: "[TODO: verified project name, repository URL, and measured production metrics from user]",
-  },
-  {
-    id: "project-cloud-platform",
-    slug: "distributed-systems-engine",
-    index: "03",
-    title: "HIGH-CONCURRENCY SERVICE PLATFORM",
-    subtitle: "Event-Driven Microservices & Observability Architecture",
+    title: "ROAR EXTREME",
+    subtitle: "Full-Stack Business Platform with React Frontend & MongoDB Backend",
     category: "FULL-STACK",
     year: "2025",
-    stack: ["TypeScript", "Node.js", "Redis", "PostgreSQL", "Tailwind CSS"],
-    role: "Full-Stack Software Engineer",
+    stack: ["React", "Node.js", "Express", "MongoDB", "REST API"],
+    role: "Full-Stack Developer",
     tagline:
-      "Structured architectural blueprint for resilient request routing, cache clustering, and backend observability.",
+      "A production-deployed full-stack web application serving a real-world business — React client, RESTful API layer, and MongoDB persistence.",
     context:
-      "[TODO: verified client/product context and workload profile from user]",
+      "Built to solve a real-world business requirement: a web platform capable of managing operations, surfacing data cleanly, and deploying to production under realistic constraints.",
     problem:
-      "Monolithic request paths degrade under burst traffic due to database connection pool saturation and synchronous downstream dependencies.",
+      "Businesses without dedicated engineering teams rely on brittle spreadsheets and disconnected tools. Roar Extreme required a cohesive, deployable platform that non-technical stakeholders could use without training.",
     constraints: [
-      "[TODO: verified concurrency, SLA, or infrastructure constraints from user]",
-      "Zero-downtime schema and service rollouts required.",
+      "Full production deployment required — no localhost-only prototype.",
+      "MongoDB schema design must accommodate evolving business data without destructive migrations.",
+      "React client must degrade gracefully on slower connections with appropriate loading states.",
     ],
     architecture:
-      "Decoupled worker queues paired with Redis cache clustering, read/write database separation, and edge rate limiting.",
+      "Three-tier architecture: React SPA client consuming an Express REST API, with MongoDB as the persistence layer. Deployment pipeline connects all three tiers into a single cohesive production environment.",
     architectureDecisions: [
-      "Move non-critical writes onto durable queues to keep p99 API paths bounded.",
-      "Enforce circuit breakers with jittered backoff around external I/O boundaries.",
+      "RESTful API over GraphQL — simpler contract for a focused domain, faster to build and debug.",
+      "MongoDB document model chosen for schema flexibility during early product iteration.",
+      "React component architecture structured around feature modules rather than atomic granularity to match the team's iteration speed.",
     ],
     tradeOffs: [
-      "Eventual consistency on queued side effects traded for predictable synchronous read/write latency.",
+      "Document-oriented MongoDB trades strict relational integrity for faster schema evolution — acceptable for this domain.",
+      "SPA architecture adds client-side routing complexity but enables a smoother in-app navigation experience.",
     ],
     implementationHighlights: [
-      "Multi-column indexing strategy on hot query paths.",
-      "Monochrome operational dashboard exposing queue depth and error budgets.",
+      "Full REST API with structured route handlers, middleware validation, and consistent error response contracts.",
+      "MongoDB integration with Mongoose schemas, indexed queries, and controlled population depth.",
+      "React client with component-level loading, error, and empty states handled explicitly throughout.",
     ],
     approach: [
-      "Refactored bottleneck database queries with targeted multi-column indexes.",
-      "Implemented resilient circuit breaker patterns and backoff retries for external services.",
-      "Constructed a minimal dark-mode observability interface for throughput and error inspection.",
+      "Designed the data model from real business entities before writing any routes.",
+      "Built API endpoints with request validation middleware before wiring the React client.",
+      "Connected frontend state to API contracts using typed service modules to prevent drift.",
+      "Deployed and verified end-to-end in a production environment before marking complete.",
     ],
     outcome:
-      "[TODO: verified stability, throughput, or latency outcome from user]",
+      "A live, production-deployed full-stack application serving a real business use case — React frontend, Express backend, and MongoDB persistence all operating end-to-end.",
     whatIDoDifferently:
-      "[TODO: verified architectural retrospective from user]",
+      "Add an integration test suite covering critical API routes from day one, and introduce environment-specific config management earlier to avoid manual environment switching during deployment.",
     diagramSteps: [
-      { code: "01", label: "EDGE GATE", detail: "Rate Limit & Validation" },
-      { code: "02", label: "CACHE LAYER", detail: "Redis Hot-Path Read" },
-      { code: "03", label: "QUEUE", detail: "Async Worker Dispatch" },
-      { code: "04", label: "POSTGRES", detail: "Indexed Primary / Replica" },
+      { code: "01", label: "REACT CLIENT", detail: "Component State & API Service Layer" },
+      { code: "02", label: "REST API", detail: "Express Routes & Middleware Validation" },
+      { code: "03", label: "MONGODB", detail: "Mongoose Schemas & Indexed Queries" },
+      { code: "04", label: "PRODUCTION", detail: "Deployed & Verified End-to-End" },
     ],
     metrics: [
-      { label: "VERIFIED METRIC 01", value: "[TODO]" },
-      { label: "VERIFIED METRIC 02", value: "[TODO]" },
+      { label: "DEPLOYMENT STATUS", value: "LIVE" },
+      { label: "ARCHITECTURE", value: "3-TIER FULL-STACK" },
     ],
-    githubUrl: "#",
-    liveUrl: "#",
-    isPlaceholder: true,
-    placeholderNote: "[TODO: verified product name, repository URL, and measured production metrics from user]",
+    githubUrl: "https://github.com/gary-production-ft",
+    isPlaceholder: false,
+  },
+  {
+    id: "project-notenest",
+    slug: "notenest",
+    index: "03",
+    title: "NOTENEST",
+    subtitle: "Full-Stack Notes Platform with Authentication, File Uploads & Search",
+    category: "FULL-STACK",
+    year: "2025",
+    stack: ["React", "Node.js", "Express", "MongoDB", "Multer", "JWT"],
+    role: "Full-Stack Developer",
+    tagline:
+      "A full-stack notes application covering the full depth of a production web system: auth, file storage, database integration, and search.",
+    context:
+      "NoteNest was built to practise and demonstrate the full vertical slice of a modern web application — from secure user sessions through to persistent media storage and queryable note content.",
+    problem:
+      "Most note-taking tutorials stop at CRUD. NoteNest pushed further: authentication sessions, binary file uploads, structured database storage, and usable search — the concerns that separate demos from real applications.",
+    constraints: [
+      "Authentication must be stateless and secure — JWT-based with appropriate expiry and refresh strategy.",
+      "File uploads must be handled server-side with MIME-type validation and size limits before persisting.",
+      "Search must operate on real database indices rather than client-side filtering.",
+    ],
+    architecture:
+      "React SPA authenticated via JWT, calling an Express API that handles file upload middleware (Multer), MongoDB document persistence, and full-text search over note content.",
+    architectureDecisions: [
+      "JWT authentication over session cookies — stateless, scalable, and simpler to reason about across environments.",
+      "Multer middleware on the server for file handling — keeps binary processing server-side, out of the client.",
+      "MongoDB text index on note content for search — avoids a separate search service while delivering practical performance for the dataset size.",
+    ],
+    tradeOffs: [
+      "JWT tokens cannot be invalidated server-side without a denylist — acceptable for this application's threat model.",
+      "MongoDB text search is sufficient for the current scale but would require Elasticsearch for high-volume production use.",
+    ],
+    implementationHighlights: [
+      "JWT auth middleware protecting all note routes with token decode, expiry check, and user context injection.",
+      "Multer server-side file pipeline with MIME validation, size limits, and structured storage path.",
+      "MongoDB text index enabling real search queries over note body content.",
+      "Full CRUD API for notes with user-scoped data isolation — one user cannot access another's data.",
+    ],
+    approach: [
+      "Designed the user data model and auth flow first, before writing any note-specific routes.",
+      "Built and tested the JWT auth middleware in isolation before attaching to protected endpoints.",
+      "Integrated Multer file upload pipeline with explicit validation and error handling at the middleware layer.",
+      "Added MongoDB text index after verifying basic CRUD worked, then wired the React search UI to the query endpoint.",
+    ],
+    outcome:
+      "A fully functional full-stack notes application with working authentication, file upload and storage, database-backed search, and user-scoped data isolation — all features operating end-to-end.",
+    whatIDoDifferently:
+      "Implement a refresh-token rotation strategy from the start rather than retrofitting it, and add integration tests covering the auth and file-upload flows before wiring the frontend.",
+    diagramSteps: [
+      { code: "01", label: "JWT AUTH", detail: "Token Issue, Verify & User Context" },
+      { code: "02", label: "FILE PIPELINE", detail: "Multer Validation & Server Storage" },
+      { code: "03", label: "MONGODB", detail: "Note Docs + Text Index + User Scope" },
+      { code: "04", label: "SEARCH API", detail: "Text Query → Ranked Results" },
+    ],
+    metrics: [
+      { label: "AUTH SYSTEM", value: "JWT STATELESS" },
+      { label: "FEATURES", value: "AUTH · FILES · SEARCH" },
+    ],
+    githubUrl: "https://github.com/gary-production-ft",
+    isPlaceholder: false,
   },
 ];

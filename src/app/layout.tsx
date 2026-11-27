@@ -27,7 +27,9 @@ const fontMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ompawar.studio"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://om-pawar-studio.vercel.app"
+  ),
   title: "OM PAWAR // DIGITAL STUDIO",
   description:
     "Full-Stack Software Engineer & Digital Architect. Precision in code. Discipline in training. Competition in everything. CODE. LIFT. DOMINATE.",
