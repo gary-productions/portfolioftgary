@@ -81,13 +81,24 @@ export const ContactSection: React.FC = () => {
             email: formState.email,
             service: formState.service,
             message: formState.message,
+            // Formspree subject override
+            _subject: `[INQUIRY // ${formState.service}] ${formState.name}`,
           }),
         });
-        if (!res.ok) throw new Error("Dispatch failed");
-        setStatus("SUCCESS");
-      } catch {
+        if (res.ok) {
+          setStatus("SUCCESS");
+        } else {
+          // Formspree returns { error: "..." } on 4xx
+          const data = await res.json().catch(() => ({}));
+          throw new Error((data as { error?: string }).error ?? `HTTP ${res.status}`);
+        }
+      } catch (err) {
         setStatus("ERROR");
-        setErrorMessage("Network transmission failed. Use direct email below.");
+        setErrorMessage(
+          err instanceof Error && err.message
+            ? err.message
+            : "Transmission failed. Use direct email below."
+        );
       }
       return;
     }
@@ -303,7 +314,7 @@ export const ContactSection: React.FC = () => {
                       <span>DISPATCHING...</span>
                     ) : (
                       <span className="flex items-center gap-2">
-                        <span>{CONTACT_ENDPOINT ? "TRANSMIT INQUIRY" : "COMPOSE DIRECT EMAIL"}</span>
+                        <span>TRANSMIT INQUIRY</span>
                         <Send size={14} />
                       </span>
                     )}
