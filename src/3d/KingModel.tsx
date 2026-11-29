@@ -7,6 +7,8 @@ import * as THREE from "three";
 
 interface KingModelProps {
   material?: THREE.Material;
+  segments?: number;
+  materialType?: "physical" | "standard" | "basic";
 }
 
 // Inner component that loads GLTF if present
@@ -34,7 +36,7 @@ function GLTFKing({ url, material }: { url: string; material?: THREE.Material })
   return <primitive object={scene} />;
 }
 
-export const KingModel: React.FC<KingModelProps> = ({ material }) => {
+export const KingModel: React.FC<KingModelProps> = ({ material, segments, materialType }) => {
   // By default in Phase 2, we render the procedural king directly.
   // When a user drops 'king.glb' into '/public/assets/models/king.glb',
   // setting hasExternalModel to true activates the GLTF pipeline.
@@ -42,12 +44,12 @@ export const KingModel: React.FC<KingModelProps> = ({ material }) => {
 
   if (hasExternalModel) {
     return (
-      <Suspense fallback={<ProceduralKing material={material} />}>
+      <Suspense fallback={<ProceduralKing material={material} segments={segments} materialType={materialType} />}>
         <GLTFKing url="/assets/models/king.glb" material={material} />
       </Suspense>
     );
   }
 
   // Fallback to high-precision procedural king matching king_reference.png
-  return <ProceduralKing material={material} />;
+  return <ProceduralKing material={material} segments={segments} materialType={materialType} />;
 };

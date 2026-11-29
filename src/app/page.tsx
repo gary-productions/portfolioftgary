@@ -22,9 +22,18 @@ const Stage3D = dynamic(
   }
 );
 
+// Performance Dev Overlay (Only active when ?perf=true or ?quality= is present)
+const PerfOverlay = dynamic(
+  () => import("@/components/dev/PerfOverlay").then((mod) => mod.PerfOverlay),
+  { ssr: false }
+);
+
 export default function HomePage() {
   return (
     <ScrollEngine>
+      {/* Dev Perf Overlay */}
+      <PerfOverlay />
+
       {/* 0. Custom Contextual Liquid Cursor (Only for hover:hover & pointer:fine) */}
       <ContextualCursor />
 

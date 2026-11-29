@@ -14,7 +14,7 @@ export const ScrollEngine: React.FC<{ children: React.ReactNode }> = ({ children
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // 1. Initialize Lenis smooth scroll
+    // 1. Initialize Lenis smooth scroll (native touch on mobile for zero jank)
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -22,7 +22,8 @@ export const ScrollEngine: React.FC<{ children: React.ReactNode }> = ({ children
       gestureOrientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 0.9,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.0,
+      syncTouch: false,
     });
 
     setLenis(lenis);

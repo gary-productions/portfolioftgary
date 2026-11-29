@@ -9,6 +9,8 @@
     "lint": "next lint",
     "type-check": "tsc --noEmit",
     "check-links": "node scripts/link-checker.mjs",
+    "perf": "node scripts/perf-optimized.mjs",
+    "perf:ci": "node scripts/perf-ci-check.mjs",
     "test": "npm run check-links && npm run type-check && npm run lint"
   },
   "dependencies": {

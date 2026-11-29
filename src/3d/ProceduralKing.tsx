@@ -5,9 +5,15 @@ import * as THREE from "three";
 
 interface ProceduralKingProps {
   material?: THREE.Material;
+  segments?: number;
+  materialType?: "physical" | "standard" | "basic";
 }
 
-export const ProceduralKing: React.FC<ProceduralKingProps> = ({ material }) => {
+export const ProceduralKing: React.FC<ProceduralKingProps> = ({
+  material,
+  segments = 64,
+  materialType = "physical",
+}) => {
   // Build hand-tuned LatheGeometry curve matching the reference image profile
   const { latheGeometry, collarGeometry, crossMesh } = useMemo(() => {
     const points: THREE.Vector2[] = [];
@@ -57,12 +63,13 @@ export const ProceduralKing: React.FC<ProceduralKingProps> = ({ material }) => {
     points.push(new THREE.Vector2(0.20, 3.54));
     points.push(new THREE.Vector2(0.0, 3.54));
 
-    // Create high-resolution LatheGeometry with smooth normals
-    const lathe = new THREE.LatheGeometry(points, 96);
+    // Create LatheGeometry with tier-adapted segments count
+    const lathe = new THREE.LatheGeometry(points, Math.max(16, segments));
     lathe.computeVertexNormals();
 
     // Crisp specular collar ring for edge highlight definition
-    const collar = new THREE.TorusGeometry(0.59, 0.032, 16, 64);
+    const collarTubularSegments = Math.max(16, Math.round(segments * 0.66));
+    const collar = new THREE.TorusGeometry(0.59, 0.032, 12, collarTubularSegments);
 
     // Cross Finial (Patonce architectural cross with flared arms)
     const crossGroup = new THREE.Group();
@@ -87,7 +94,8 @@ export const ProceduralKing: React.FC<ProceduralKingProps> = ({ material }) => {
     rightTip.position.set(0.24, 3.86, 0);
     crossGroup.add(rightTip);
 
-    const boss = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 16));
+    const bossSegments = Math.max(8, Math.round(segments * 0.25));
+    const boss = new THREE.Mesh(new THREE.SphereGeometry(0.09, bossSegments, bossSegments));
     boss.position.set(0, 3.86, 0);
     crossGroup.add(boss);
 
@@ -96,21 +104,30 @@ export const ProceduralKing: React.FC<ProceduralKingProps> = ({ material }) => {
       collarGeometry: collar,
       crossMesh: crossGroup,
     };
-  }, []);
+  }, [segments]);
 
-  // Calibrated Chrome PBR material
+  // Calibrated Chrome material adapted to tier
   const chromeMaterial = useMemo(() => {
     if (material) return material;
-    return new THREE.MeshPhysicalMaterial({
+    if (materialType === "physical") {
+      return new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color("#E8EDF2"),
+        metalness: 0.98,
+        roughness: 0.10,
+        clearcoat: 0.98,
+        clearcoatRoughness: 0.06,
+        reflectivity: 1.0,
+        envMapIntensity: 2.4,
+      });
+    }
+    // standard or basic tier: MeshStandardMaterial eliminates clearcoat shader passes
+    return new THREE.MeshStandardMaterial({
       color: new THREE.Color("#E8EDF2"),
-      metalness: 0.98,
-      roughness: 0.10,
-      clearcoat: 0.98,
-      clearcoatRoughness: 0.06,
-      reflectivity: 1.0,
-      envMapIntensity: 2.4,
+      metalness: 0.95,
+      roughness: 0.12,
+      envMapIntensity: 2.0,
     });
-  }, [material]);
+  }, [material, materialType]);
 
   // Explicit GPU memory disposal on unmount
   useEffect(() => {

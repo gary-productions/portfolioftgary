@@ -30,7 +30,7 @@ export const ChapterWork: React.FC = () => {
     <section
       id="work"
       aria-label="Chapter 02: Selected Work"
-      className="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-20 sm:pt-32 sm:pb-24 select-none overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-20 sm:pt-32 sm:pb-24 select-none overflow-hidden content-visibility-auto"
     >
       <Container className="relative z-20 flex-1 flex flex-col justify-between">
         {/* Top Eyebrow Strip & View Mode Toggle */}

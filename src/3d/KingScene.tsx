@@ -8,19 +8,36 @@ import { StudioEnvironment, StudioEnvironmentHandle } from "./StudioEnvironment"
 import { ReflectiveGround } from "./ReflectiveGround";
 import { getScrollSnapshot } from "@/lib/scrollStore";
 import { sampleChoreography, InterpolatedChoreography } from "./choreography";
+import type { QualityConfig, AdaptiveGovernor } from "@/lib/qualityGovernor";
+
+// Module-level scratch objects — avoids per-frame allocations
+const _lookAt = new THREE.Vector3();
 
 interface KingSceneProps {
   reducedMotion?: boolean;
+  qualityConfig?: QualityConfig;
+  governor?: AdaptiveGovernor | null;
 }
 
-export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) => {
+export const KingScene: React.FC<KingSceneProps> = ({
+  reducedMotion = false,
+  qualityConfig,
+  governor,
+}) => {
   const kingGroupRef = useRef<THREE.Group>(null);
   const studioEnvRef = useRef<StudioEnvironmentHandle>(null);
-  const { camera, viewport } = useThree();
+  const { camera, viewport, invalidate } = useThree();
 
   const isMobile = viewport.width < 7.5;
-  const envResolution = isMobile ? 256 : 512;
-  const reflectorResolution = isMobile ? 512 : 1024;
+
+  // Derive per-tier 3D settings; fall back to mobile-aware defaults if governor not yet wired
+  const envResolution = qualityConfig?.envResolution ?? (isMobile ? 256 : 512);
+  const reflectorResolution = qualityConfig?.reflectorResolution ?? (isMobile ? 512 : 1024);
+  const reflectionMode = qualityConfig?.reflectionMode ?? "realtime";
+  const fpsCap = qualityConfig?.fpsCap ?? 0;
+
+  // 30fps cap: track last frame time for LOW tier frame skipping
+  const lastFrameTimeRef = useRef(0);
 
   const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
 
@@ -33,14 +50,28 @@ export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) =
       const { innerWidth, innerHeight } = window;
       mouse.current.targetX = (e.clientX / innerWidth) * 2 - 1;
       mouse.current.targetY = -(e.clientY / innerHeight) * 2 + 1;
+      invalidate();
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  }, [invalidate]);
 
   useFrame((state, delta) => {
     if (!kingGroupRef.current) return;
+
+    // Throttle frame rate if tier requests it (e.g. 30 fps cap for LOW tier)
+    const now = performance.now();
+    if (fpsCap > 0 && lastFrameTimeRef.current > 0) {
+      const minInterval = (1000 / fpsCap) - 3; // allow small scheduling jitter
+      if (now - lastFrameTimeRef.current < minInterval) {
+        return;
+      }
+    }
+    lastFrameTimeRef.current = now;
+
+    // Continuous adaptive frame recording
+    governor?.recordFrame(now);
 
     // 1. Read global scroll snapshot (transient non-React read)
     const { globalProgress, scrollVelocity, activeProject } = getScrollSnapshot();
@@ -145,6 +176,13 @@ export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) =
         );
       }
     }
+
+    // Keep loop active while actively scrolling/lerping, or when idle sway is running
+    const hasIdleSway = !reducedMotion && (!qualityConfig || qualityConfig.tier === "HIGH" || qualityConfig.tier === "MEDIUM");
+    const isActivelyMoving = Math.abs(scrollVelocity) > 0.0005 || Math.abs(velocityDecay.current) > 0.0005;
+    if (hasIdleSway || isActivelyMoving) {
+      invalidate();
+    }
   });
 
   return (
@@ -152,14 +190,24 @@ export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) =
       <color attach="background" args={["#080808"]} />
 
       {/* Dynamic Lighting & Environment Reflections */}
-      <StudioEnvironment ref={studioEnvRef} envResolution={envResolution} />
+      <StudioEnvironment
+        ref={studioEnvRef}
+        envResolution={envResolution}
+        shadows={qualityConfig?.shadows ?? !isMobile}
+      />
 
-      {/* Reflective Ground Floor with tier resolution */}
-      <ReflectiveGround resolution={reflectorResolution} />
+      {/* Reflective Ground Floor with tier resolution and mode */}
+      <ReflectiveGround
+        mode={reflectionMode}
+        resolution={reflectorResolution}
+      />
 
       {/* Central Signature King Group */}
       <group ref={kingGroupRef} position={[1.3, -0.15, 0]}>
-        <KingModel />
+        <KingModel
+          segments={qualityConfig?.latheSegments ?? (isMobile ? 32 : 64)}
+          materialType={qualityConfig?.materialType ?? (isMobile ? "standard" : "physical")}
+        />
       </group>
     </>
   );
