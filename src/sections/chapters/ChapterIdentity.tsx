@@ -1,109 +1,132 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { useScrollStore } from "@/lib/scrollStore";
 import { chaptersConfig } from "@/content/chapters";
-import { ArrowDown, Terminal, Dumbbell, Trophy } from "lucide-react";
+import { Terminal, Dumbbell, Trophy, ArrowDown } from "lucide-react";
 
-interface Facet {
-  key: string;
-  index: string;
-  title: string;
-  pillar: string;
-  description: string;
+interface IdentityPillar {
+  key: "CODE" | "LIFT" | "DOMINATE";
+  word: string;
+  stageIndex: number;
+  label: string;
+  line: string;
   icon: React.ReactNode;
 }
 
-const verifiedFacets: Facet[] = [
+const pillars: IdentityPillar[] = [
   {
-    key: "code",
-    index: "01",
-    title: "CODE",
-    pillar: "FULL-STACK & SYSTEMS",
-    description: "Surgical execution, clean APIs, resilient data models, and zero speculative bloat.",
-    icon: <Terminal size={16} className="text-silver-metallic" />,
+    key: "CODE",
+    word: "CODE.",
+    stageIndex: 0,
+    label: "SYSTEMS ARCHITECTURE",
+    line: "Surgical execution, clean API contracts, and zero speculative bloat.",
+    icon: <Terminal size={18} className="text-silver-metallic" />,
   },
   {
-    key: "lift",
-    index: "02",
-    title: "LIFT",
-    pillar: "PHYSICAL DISCIPLINE",
-    description: "Calisthenics mastery, progressive load control, and stamina for deep engineering focus.",
-    icon: <Dumbbell size={16} className="text-silver-metallic" />,
+    key: "LIFT",
+    word: "LIFT.",
+    stageIndex: 1,
+    label: "PHYSICAL DISCIPLINE",
+    line: "Calisthenics tension, progressive load control, and stamina for deep engineering focus.",
+    icon: <Dumbbell size={18} className="text-silver-metallic" />,
   },
   {
-    key: "dominate",
-    index: "03",
-    title: "DOMINATE",
-    pillar: "TACTICAL FORESIGHT",
-    description: "Millisecond decision velocity, dynamic adaptation, and strategic competitive execution.",
-    icon: <Trophy size={16} className="text-silver-metallic" />,
+    key: "DOMINATE",
+    word: "DOMINATE.",
+    stageIndex: 2,
+    label: "TACTICAL FORESIGHT",
+    line: "Millisecond decision velocity, dynamic adaptation, and strategic competitive execution.",
+    icon: <Trophy size={18} className="text-silver-metallic" />,
   },
 ];
 
 export const ChapterIdentity: React.FC = () => {
   const chapter = chaptersConfig[2];
+  const chapterLocalProgress = useScrollStore((s) => s.chapterLocalProgress);
+  const currentChapterIndex = useScrollStore((s) => s.currentChapterIndex);
   const scrollToChapter = useScrollStore((s) => s.scrollToChapter);
+
+  // Automatically compute staged active word from local scroll progression
+  const [activeStage, setActiveStage] = useState<number>(0);
+
+  useEffect(() => {
+    if (currentChapterIndex === 2) {
+      if (chapterLocalProgress < 0.35) {
+        setActiveStage(0);
+      } else if (chapterLocalProgress < 0.70) {
+        setActiveStage(1);
+      } else {
+        setActiveStage(2);
+      }
+    }
+  }, [currentChapterIndex, chapterLocalProgress]);
+
+  const activePillar = pillars[activeStage] || pillars[0];
 
   return (
     <section
       id="identity"
-      aria-label="Chapter 03: Identity Ethos"
+      aria-label="Chapter 03: Identity Ethos — CODE. LIFT. DOMINATE."
       className="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-20 sm:pt-32 sm:pb-24 select-none overflow-hidden"
     >
       <Container className="relative z-20 flex-1 flex flex-col justify-between">
         {/* Top Eyebrow */}
         <div className="flex items-center justify-between">
-          <Eyebrow index={chapter.index} label="ETHOS &amp; DISCIPLINE" />
-          <span className="font-mono text-[0.6875rem] text-muted tracking-widest uppercase">
-            TRI-FACET IDENTITY
-          </span>
+          <Eyebrow index={chapter.index} label="CLIMACTIC ETHOS" />
+          <div className="flex items-center gap-2 font-mono text-[0.6875rem] text-silver-metallic uppercase tracking-widest">
+            <span>DISCIPLINE TRIANGLE</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-silver-metallic animate-pulse" />
+          </div>
         </div>
 
-        {/* Center Content: Headline & 3 Editorial Pillars */}
-        <div className="my-auto py-8">
-          <div className="max-w-3xl mb-10">
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold uppercase tracking-tight text-white">
-              {chapter.headline}
-            </h2>
-            <p className="mt-3 font-sans text-sm sm:text-base text-muted-light max-w-xl">
-              &ldquo;{chapter.supportLine}&rdquo;
+        {/* Center Content: Three Huge Staged Words with Scroll Climax */}
+        <div className="my-auto py-8 max-w-5xl">
+          <div className="flex flex-col gap-2 sm:gap-4 mb-8">
+            {pillars.map((p, idx) => {
+              const isActive = idx === activeStage;
+              return (
+                <button
+                  key={p.key}
+                  type="button"
+                  onClick={() => setActiveStage(idx)}
+                  data-cursor="hold"
+                  className="group text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
+                >
+                  <span
+                    className={`font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter transition-all duration-500 block ${
+                      isActive
+                        ? "text-white scale-[1.01] translate-x-1"
+                        : "text-white/20 hover:text-white/40"
+                    }`}
+                  >
+                    {p.word}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Staged Concept Line Glass Pill (Glass Surface #3) */}
+          <div className="glass-surface p-5 sm:p-6 rounded-2xl border border-white/[0.12] max-w-xl transition-all duration-300">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3">
+              <span className="font-mono text-[0.625rem] text-silver-metallic uppercase tracking-widest font-semibold flex items-center gap-2">
+                {activePillar.icon}
+                <span>STAGE 0{activeStage + 1} {"//"} {activePillar.label}</span>
+              </span>
+              <span className="font-mono text-[0.625rem] text-muted tracking-wider">
+                ACTIVE FOCUS
+              </span>
+            </div>
+            <p className="font-sans text-sm sm:text-base text-white leading-relaxed">
+              {activePillar.line}
             </p>
           </div>
-
-          {/* 3 Pillars Grid (Restrained Glass Panels, Glass Surface #3) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl">
-            {verifiedFacets.map((facet) => (
-              <div
-                key={facet.key}
-                data-cursor="hold"
-                className="glass-surface p-6 rounded-2xl flex flex-col justify-between border border-white/[0.08] transition-transform duration-300 hover:scale-[1.02]"
-              >
-                <div>
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-4">
-                    <span className="font-mono text-xs font-semibold text-silver-metallic">
-                      {facet.index}
-                    </span>
-                    {facet.icon}
-                  </div>
-                  <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-white">
-                    {facet.title}
-                  </h3>
-                  <div className="font-mono text-[0.6875rem] text-silver-dark uppercase tracking-wider mt-1 mb-3">
-                    {facet.pillar}
-                  </div>
-                  <p className="font-sans text-xs sm:text-sm text-muted-light leading-relaxed">
-                    {facet.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* Bottom Bar Action */}
+        {/* Bottom Bar: Action to Proceed to Contact */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-t border-white/[0.08] pt-6">
           <div className="glass-surface px-5 py-3 rounded-full flex items-center gap-4">
             <button
@@ -125,7 +148,7 @@ export const ChapterIdentity: React.FC = () => {
           </div>
 
           <div className="font-mono text-[0.625rem] text-muted tracking-widest uppercase hidden sm:block">
-            TACTICAL MASTERY IN SYSTEMS &bull; PHYSICAL DISCIPLINE
+            RESTRAINED PHILOSOPHICAL ANCHOR &bull; ZERO SPECULATIVE BLOAT
           </div>
         </div>
       </Container>

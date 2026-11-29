@@ -108,7 +108,7 @@ export default function ProjectCaseStudyPage({ params }: ProjectPageProps) {
           {/* Back Navigation Breadcrumb */}
           <div className="mb-10">
             <Link
-              href="/#projects"
+              href="/#work"
               className="inline-flex items-center gap-2 font-mono text-meta-xs text-silver-light hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
             >
               <ArrowLeft size={14} />
@@ -385,7 +385,7 @@ export default function ProjectCaseStudyPage({ params }: ProjectPageProps) {
 
           {/* Bottom Call to Action */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6 py-4">
-            <Link href="/#projects">
+            <Link href="/#work">
               <Button variant="ghost" size="md">
                 &larr; BACK TO ARCHIVE
               </Button>

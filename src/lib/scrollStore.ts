@@ -10,10 +10,12 @@ export interface ScrollState {
   scrollDirection: 1 | -1 | 0;
   isIntroActive: boolean;
   isIndexOpen: boolean;
+  activeProject: number | null;
   lenis: Lenis | null;
 
   // Actions
   setScrollMetrics: (progress: number, velocity: number, direction: 1 | -1 | 0) => void;
+  setActiveProject: (index: number | null) => void;
   setLenis: (lenis: Lenis | null) => void;
   setIntroActive: (active: boolean) => void;
   setIndexOpen: (open: boolean) => void;
@@ -31,6 +33,7 @@ export const useScrollStore = create<ScrollState>((set, get) => ({
   scrollDirection: 0,
   isIntroActive: false, // Initialized via client check
   isIndexOpen: false,
+  activeProject: null,
   lenis: null,
 
   setScrollMetrics: (progress, velocity, direction) => {
@@ -53,6 +56,8 @@ export const useScrollStore = create<ScrollState>((set, get) => ({
   },
 
   setLenis: (lenis) => set({ lenis }),
+
+  setActiveProject: (activeProject) => set({ activeProject }),
 
   setIntroActive: (isIntroActive) => set({ isIntroActive }),
 

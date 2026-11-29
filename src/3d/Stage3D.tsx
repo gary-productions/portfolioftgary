@@ -11,10 +11,14 @@ export const Stage3D: React.FC = () => {
   const [webGLSupported, setWebGLSupported] = useState<boolean | null>(null);
   const [contextLost, setContextLost] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [dpr, setDpr] = useState<[number, number]>([1, 1.5]);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Check WebGL availability safely
+  // Check WebGL availability safely & adapt DPR tier
   useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setDpr([1, 1.25]); // Mobile thermal tier cap
+    }
     try {
       const canvas = document.createElement("canvas");
       const gl =
@@ -68,7 +72,7 @@ export const Stage3D: React.FC = () => {
         {isVisible && (
           <Canvas
             shadows
-            dpr={[1, 1.5]} // Cap DPR at 1.5 for mobile thermal efficiency & retina sharpness
+            dpr={dpr} // Dynamic DPR tier: [1, 1.25] mobile, [1, 1.5] desktop
             camera={{
               position: [0, 2.2, 13.2],
               fov: 32,
