@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useScrollStore } from "@/lib/scrollStore";
 import { chaptersConfig } from "@/content/chapters";
-import { ChevronUp, ChevronDown, List, Mail } from "lucide-react";
+import { ChevronUp, ChevronDown, List } from "lucide-react";
 
 export const MinimalHUD: React.FC = () => {
   const currentChapterIndex = useScrollStore((s) => s.currentChapterIndex);
@@ -58,13 +58,13 @@ export const MinimalHUD: React.FC = () => {
       {/* 1. TOP MINIMAL NAVIGATION PILL (GLASS SURFACE #1)            */}
       {/* ============================================================ */}
       <header
-        aria-label="Studio HUD"
+        aria-label="Portfolio HUD"
         className="fixed top-5 left-0 right-0 z-40 px-5 sm:px-8 pointer-events-none"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           {/* Top-Left: Wordmark */}
           <Link
-            href="#intro"
+            href="/#intro"
             onClick={(e) => {
               e.preventDefault();
               scrollToChapter(0);
@@ -73,13 +73,13 @@ export const MinimalHUD: React.FC = () => {
             data-magnetic="true"
             className="pointer-events-auto group glass-surface px-4 py-2 rounded-full flex items-center gap-2.5 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-silver-metallic animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-silver-metallic animate-pulse" aria-hidden="true" />
             <span className="font-display text-xs sm:text-sm font-extrabold tracking-tight text-white uppercase group-hover:text-chrome transition-colors">
               OM PAWAR
             </span>
           </Link>
 
-          {/* Top-Right: Minimal Nav Actions (Max 3 items) */}
+          {/* Top-Right: Minimal Nav Actions (Max 3 items: Work, Contact, Index) */}
           <nav
             aria-label="Primary Chapters"
             className="pointer-events-auto glass-surface px-3 sm:px-4 py-1.5 sm:py-2 rounded-full flex items-center gap-4 sm:gap-6"
@@ -110,7 +110,7 @@ export const MinimalHUD: React.FC = () => {
               aria-label="Toggle Chapter Index Overlay"
               className="flex items-center gap-1.5 border-l border-white/10 pl-3 sm:pl-4 font-mono text-[0.6875rem] uppercase tracking-widest text-silver-metallic hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
             >
-              <List size={13} />
+              <List size={13} aria-hidden="true" />
               <span>INDEX</span>
             </button>
           </nav>
@@ -148,19 +148,8 @@ export const MinimalHUD: React.FC = () => {
             </span>
           </div>
 
-          {/* Bottom-Right: Step Controls & Direct Email CTA */}
+          {/* Bottom-Right: Step Controls */}
           <div className="pointer-events-auto flex items-center gap-2">
-            <a
-              href="mailto:ompawar2897@gmail.com"
-              data-cursor="pointer"
-              aria-label="Direct Email"
-              className="hidden sm:inline-flex items-center gap-2 glass-surface px-3.5 py-2 rounded-full font-mono text-[0.6875rem] text-silver-light hover:text-white hover:border-white/20 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
-            >
-              <Mail size={12} className="text-silver-metallic" />
-              <span className="tracking-wider">ompawar2897@gmail.com</span>
-            </a>
-
-            {/* Prev/Next Buttons */}
             <div className="glass-surface p-1 rounded-full flex items-center gap-0.5">
               <button
                 type="button"
@@ -170,7 +159,7 @@ export const MinimalHUD: React.FC = () => {
                 aria-label="Previous Chapter"
                 className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
               >
-                <ChevronUp size={14} />
+                <ChevronUp size={14} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -180,7 +169,7 @@ export const MinimalHUD: React.FC = () => {
                 aria-label="Next Chapter"
                 className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-silver"
               >
-                <ChevronDown size={14} />
+                <ChevronDown size={14} aria-hidden="true" />
               </button>
             </div>
           </div>

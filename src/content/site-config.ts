@@ -1,24 +1,17 @@
 import { SiteConfig } from "./types";
 
 export const siteConfig: SiteConfig = {
-  name: "OM PAWAR",
+  name: "Om Pawar",
   shortName: "OM PAWAR",
-  tagline: "Full-Stack Developer & Systems Architecture",
-  location: "India",
-  established: "2026",
-  status: {
-    state: "AVAILABLE",
-    label: "AVAILABLE FOR SELECTIVE COMMISSIONS",
-    description: "Full-stack engineering, MERN architecture, and interactive web applications.",
-  },
+  tagline: "Full-Stack Developer (MERN)",
   navigation: [
-    { label: "WORK", href: "#work" },
-    { label: "IDENTITY", href: "#identity" },
-    { label: "CONTACT", href: "#contact" },
+    { label: "WORK", href: "/#work" },
+    { label: "ETHOS", href: "/#identity" },
+    { label: "CONTACT", href: "/#contact" },
   ],
   socials: [
-    { platform: "GitHub", label: "CODE_REPOSITORY", href: "https://github.com/gary-production-ft" },
-    { platform: "LinkedIn", label: "PROFESSIONAL_GRAPH", href: "https://www.linkedin.com/in/om-pawar-b6337b320/" },
-    { platform: "Email", label: "DIRECT_TRANSMISSION", href: "mailto:ompawar2897@gmail.com" },
+    { platform: "GitHub", label: "GitHub", href: "https://github.com/gary-production-ft" },
+    { platform: "LinkedIn", label: "LinkedIn", href: "https://www.linkedin.com/in/om-pawar-b6337b320/" },
+    { platform: "Email", label: "Email", href: "mailto:ompawar2897@gmail.com" },
   ],
 };

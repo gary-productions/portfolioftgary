@@ -26,30 +26,21 @@ const fontMono = JetBrains_Mono({
   preload: true,
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://om-pawar-studio.vercel.app";
+// Canonical site URL configured from environment variable with safe placeholder
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ompawar.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Om Pawar — Full-Stack Developer & Software Engineer",
+  title: "Om Pawar — Full-Stack Developer (MERN)",
   description:
-    "Om Pawar is a full-stack developer specializing in modern web architecture, MERN stack systems, and high-performance interactive interfaces.",
-  keywords: [
-    "Om Pawar",
-    "Full-Stack Developer",
-    "Software Engineer",
-    "MERN Stack",
-    "Next.js",
-    "TypeScript",
-    "React",
-    "Three.js",
-  ],
+    "Portfolio of Om Pawar, Full-Stack Developer specializing in MERN stack web applications and responsive interfaces.",
   authors: [{ name: "Om Pawar", url: siteUrl }],
   creator: "Om Pawar",
   alternates: {
     canonical: siteUrl,
   },
   openGraph: {
-    title: "Om Pawar — Full-Stack Developer & Software Engineer",
+    title: "Om Pawar — Full-Stack Developer (MERN)",
     description:
       "Full-stack software developer building production web applications, MERN stack systems, and interactive digital experiences.",
     url: siteUrl,
@@ -61,13 +52,13 @@ export const metadata: Metadata = {
         url: `${siteUrl}/assets/images/king-fallback.png`,
         width: 1024,
         height: 1024,
-        alt: "Signature Chrome Chess King — Om Pawar Portfolio",
+        alt: "Chrome Chess King — Om Pawar Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Om Pawar — Full-Stack Developer & Software Engineer",
+    title: "Om Pawar — Full-Stack Developer (MERN)",
     description:
       "Full-stack software developer building production web applications, MERN stack systems, and interactive digital experiences.",
     images: [`${siteUrl}/assets/images/king-fallback.png`],
@@ -86,17 +77,18 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Verified JSON-LD Schema (Strictly verified fields)
+  // Verified Person JSON-LD Schema (Strictly verified fields)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Om Pawar",
-    jobTitle: "Full-Stack Software Developer",
+    jobTitle: "Full-Stack Developer",
     url: siteUrl,
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "India",
-    },
+    email: "ompawar2897@gmail.com",
+    sameAs: [
+      "https://github.com/gary-production-ft",
+      "https://www.linkedin.com/in/om-pawar-b6337b320/",
+    ],
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "KBTCOE",
@@ -106,6 +98,8 @@ export default function RootLayout({
       "MERN Stack",
       "React",
       "Node.js",
+      "Express",
+      "MongoDB",
       "TypeScript",
       "Next.js",
       "Three.js",

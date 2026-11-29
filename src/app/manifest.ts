@@ -2,9 +2,9 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Om Pawar Digital Studio",
+    name: "Om Pawar Portfolio",
     short_name: "Om Pawar",
-    description: "Full-Stack Software Engineer & Digital Architect. CODE. LIFT. DOMINATE.",
+    description: "Om Pawar — Full-Stack Developer (MERN)",
     start_url: "/",
     display: "standalone",
     background_color: "#080808",

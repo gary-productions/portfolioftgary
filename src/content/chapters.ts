@@ -1,24 +1,4 @@
-export interface ChapterAction {
-  label: string;
-  href: string;
-  external?: boolean;
-}
-
-export type CursorMode = "default" | "pointer" | "view" | "drag" | "hold" | "open" | "hidden";
-
-export interface ChapterConfig {
-  id: string;
-  index: string;
-  number: number;
-  label: string;
-  headline: string;
-  supportLine: string;
-  action: ChapterAction;
-  cursorMode: CursorMode;
-  poseKey: "hero" | "work" | "identity" | "contact";
-  accentText?: string;
-  badge?: string;
-}
+import { ChapterConfig } from "./types";
 
 export const chaptersConfig: ChapterConfig[] = [
   {
@@ -26,8 +6,8 @@ export const chaptersConfig: ChapterConfig[] = [
     index: "01",
     number: 1,
     label: "INTRO",
-    headline: "PRECISION IN CODE",
-    supportLine: "Full-stack developer building real-time web platforms and MERN systems.",
+    headline: "OM PAWAR",
+    supportLine: "Full-Stack Developer specializing in MERN applications and interactive web systems.",
     action: {
       label: "EXPLORE WORK",
       href: "#work",
@@ -41,15 +21,15 @@ export const chaptersConfig: ChapterConfig[] = [
     index: "02",
     number: 2,
     label: "WORK",
-    headline: "SELECTED SYSTEMS ARCHITECTURE",
-    supportLine: "Production full-stack platforms, offline-first applications, and reactive web architectures.",
+    headline: "SELECTED WORK",
+    supportLine: "Three full-stack applications built with React, Node.js, and MongoDB.",
     action: {
-      label: "VIEW CASE STUDIES",
-      href: "/projects/roar-extreme",
+      label: "VIEW PROJECTS",
+      href: "#work",
     },
     cursorMode: "view",
     poseKey: "work",
-    badge: "VERIFIED ARCHIVES",
+    badge: "SELECTED PROJECTS",
   },
   {
     id: "identity",
@@ -57,24 +37,24 @@ export const chaptersConfig: ChapterConfig[] = [
     number: 3,
     label: "ETHOS",
     headline: "CODE. LIFT. DOMINATE.",
-    supportLine: "Precision in code. Discipline in training. Competition in everything.",
+    supportLine: "Precision in code, physical discipline, competitive standard.",
     action: {
-      label: "TRANSMIT INQUIRY",
+      label: "GET IN TOUCH",
       href: "#contact",
     },
     cursorMode: "hold",
     poseKey: "identity",
-    badge: "TRI-FACET DISCIPLINE",
+    badge: "CORE ETHOS",
   },
   {
     id: "contact",
     index: "04",
     number: 4,
     label: "CONTACT",
-    headline: "COMMISSION INQUIRIES & TRANSMISSION",
-    supportLine: "Open to selective full-stack engineering contracts, systems design, and technical partnerships.",
+    headline: "GET IN TOUCH",
+    supportLine: "Available for full-stack engineering roles and high-impact web applications.",
     action: {
-      label: "DIRECT TRANSMISSION",
+      label: "SEND EMAIL",
       href: "mailto:ompawar2897@gmail.com",
       external: true,
     },

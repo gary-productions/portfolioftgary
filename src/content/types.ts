@@ -2,13 +2,6 @@ export interface SiteConfig {
   name: string;
   shortName: string;
   tagline: string;
-  location: string;
-  established: string;
-  status: {
-    state: "AVAILABLE" | "ENGAGED" | "SELECTIVE";
-    label: string;
-    description: string;
-  };
   navigation: {
     label: string;
     href: string;
@@ -20,44 +13,23 @@ export interface SiteConfig {
   }[];
 }
 
-export interface HeroContent {
-  eyebrow: {
-    studioLabel: string;
-    established: string;
-    coordinates: string;
-  };
-  headline: {
-    firstName: string;
-    lastName: string;
-    studioMark: string;
-  };
-  roles: {
-    primary: string;
-    subRoles: string[];
-    verificationNote?: string;
-  };
-  slogan: {
-    primary: string;
-    supportingPhrase: string;
-  };
-  cta: {
-    primaryLabel: string;
-    primaryHref: string;
-    secondaryLabel: string;
-    secondaryHref: string;
-  };
-  metadata: {
-    label: string;
-    value: string;
-  }[];
+export interface ChapterAction {
+  label: string;
+  href: string;
+  external?: boolean;
 }
 
-export interface PlaceholderSection {
+export type CursorMode = "default" | "pointer" | "view" | "drag" | "hold" | "open" | "hidden";
+
+export interface ChapterConfig {
   id: string;
   index: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  phase: string;
-  neededData: string[];
+  number: number;
+  label: string;
+  headline: string;
+  supportLine: string;
+  action: ChapterAction;
+  cursorMode: CursorMode;
+  poseKey: "hero" | "work" | "identity" | "contact";
+  badge?: string;
 }

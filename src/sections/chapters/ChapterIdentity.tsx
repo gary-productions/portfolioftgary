@@ -21,25 +21,25 @@ const pillars: IdentityPillar[] = [
     key: "CODE",
     word: "CODE.",
     stageIndex: 0,
-    label: "SYSTEMS ARCHITECTURE",
-    line: "Surgical execution, clean API contracts, and zero speculative bloat.",
-    icon: <Terminal size={18} className="text-silver-metallic" />,
+    label: "ENGINEERING CRAFT",
+    line: "Clean architecture, typed contracts, and minimal abstractions.",
+    icon: <Terminal size={18} className="text-silver-metallic" aria-hidden="true" />,
   },
   {
     key: "LIFT",
     word: "LIFT.",
     stageIndex: 1,
     label: "PHYSICAL DISCIPLINE",
-    line: "Calisthenics tension, progressive load control, and stamina for deep engineering focus.",
-    icon: <Dumbbell size={18} className="text-silver-metallic" />,
+    line: "Physical discipline, precise control, and sustained engineering stamina.",
+    icon: <Dumbbell size={18} className="text-silver-metallic" aria-hidden="true" />,
   },
   {
     key: "DOMINATE",
     word: "DOMINATE.",
     stageIndex: 2,
-    label: "TACTICAL FORESIGHT",
-    line: "Millisecond decision velocity, dynamic adaptation, and strategic competitive execution.",
-    icon: <Trophy size={18} className="text-silver-metallic" />,
+    label: "COMPETITIVE STANDARD",
+    line: "Strategic foresight, decisive execution, and relentless personal standard.",
+    icon: <Trophy size={18} className="text-silver-metallic" aria-hidden="true" />,
   },
 ];
 
@@ -75,10 +75,10 @@ export const ChapterIdentity: React.FC = () => {
       <Container className="relative z-20 flex-1 flex flex-col justify-between">
         {/* Top Eyebrow */}
         <div className="flex items-center justify-between">
-          <Eyebrow index={chapter.index} label="CLIMACTIC ETHOS" />
+          <Eyebrow index={chapter.index} label="ETHOS" />
           <div className="flex items-center gap-2 font-mono text-[0.6875rem] text-silver-metallic uppercase tracking-widest">
-            <span>DISCIPLINE TRIANGLE</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-silver-metallic animate-pulse" />
+            <span>TRI-PILLAR DISCIPLINE</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-silver-metallic animate-pulse" aria-hidden="true" />
           </div>
         </div>
 
@@ -117,7 +117,7 @@ export const ChapterIdentity: React.FC = () => {
                 <span>STAGE 0{activeStage + 1} {"//"} {activePillar.label}</span>
               </span>
               <span className="font-mono text-[0.625rem] text-muted tracking-wider">
-                ACTIVE FOCUS
+                CORE PRINCIPLE
               </span>
             </div>
             <p className="font-sans text-sm sm:text-base text-white leading-relaxed">
@@ -139,16 +139,17 @@ export const ChapterIdentity: React.FC = () => {
               <span>{chapter.action.label}</span>
               <ArrowDown
                 size={13}
+                aria-hidden="true"
                 className="transition-transform group-hover:translate-y-0.5 text-silver-metallic"
               />
             </button>
             <span className="font-mono text-[0.625rem] text-muted border-l border-white/10 pl-3">
-              CHAPTER 03 / 04
+              03 / 04
             </span>
           </div>
 
           <div className="font-mono text-[0.625rem] text-muted tracking-widest uppercase hidden sm:block">
-            RESTRAINED PHILOSOPHICAL ANCHOR &bull; ZERO SPECULATIVE BLOAT
+            STAGE PROGRESSION VIA SCROLL POSITION
           </div>
         </div>
       </Container>

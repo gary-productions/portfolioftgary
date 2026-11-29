@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { useScrollStore } from "@/lib/scrollStore";
 import { chaptersConfig } from "@/content/chapters";
-import { ArrowDown, Code2 } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
 export const ChapterIntro: React.FC = () => {
   const chapter = chaptersConfig[0];
@@ -20,29 +20,28 @@ export const ChapterIntro: React.FC = () => {
       <Container className="relative z-20 flex-1 flex flex-col justify-between">
         {/* Top Eyebrow Strip */}
         <div className="flex items-center justify-between">
-          <Eyebrow index={chapter.index} label="DIGITAL ARCHITECTURE" />
+          <Eyebrow index={chapter.index} label="FULL-STACK DEVELOPER" />
           <div className="flex items-center gap-2 font-mono text-[0.6875rem] text-silver-metallic uppercase tracking-widest">
-            <span className="h-1.5 w-1.5 rounded-full bg-silver-metallic animate-pulse" />
-            <span>MERN &bull; SYSTEMS &bull; THREE.JS</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-silver-metallic animate-pulse" aria-hidden="true" />
+            <span>MERN &bull; THREE.JS</span>
           </div>
         </div>
 
-        {/* Center Minimal Headline */}
-        <div className="my-auto max-w-3xl py-12">
-          <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter text-white leading-none">
+        {/* Center Huge Editorial Headline & King Breakthrough Staging */}
+        <div className="my-auto max-w-4xl py-12">
+          <h1 className="font-display text-6xl sm:text-8xl md:text-9xl font-black uppercase tracking-tighter text-white leading-[0.9]">
             <span className="block text-white">OM</span>
             <span className="block text-chrome">PAWAR</span>
           </h1>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs text-silver-light">
-            <span className="inline-flex items-center gap-1.5 border border-white/10 bg-carbon/80 px-2.5 py-1 text-meta-xs text-silver-metallic uppercase">
-              <Code2 size={13} />
-              <span>ROLE</span>
+          <div className="mt-6 flex items-center gap-3 font-mono text-xs text-silver-light">
+            <span className="border border-white/10 bg-carbon/80 px-2.5 py-1 text-meta-xs text-silver-metallic uppercase">
+              ROLE
             </span>
-            <span className="tracking-wide">Full-Stack Software Developer</span>
+            <span className="tracking-wide">Full-Stack Developer (MERN)</span>
           </div>
 
-          <p className="mt-4 font-sans text-sm sm:text-base text-muted-light max-w-lg leading-relaxed">
+          <p className="mt-4 font-sans text-sm sm:text-base text-muted-light max-w-md leading-relaxed">
             {chapter.supportLine}
           </p>
         </div>
@@ -60,16 +59,17 @@ export const ChapterIntro: React.FC = () => {
               <span>{chapter.action.label}</span>
               <ArrowDown
                 size={13}
+                aria-hidden="true"
                 className="transition-transform group-hover:translate-y-0.5 text-silver-metallic"
               />
             </button>
             <span className="font-mono text-[0.625rem] text-muted border-l border-white/10 pl-3">
-              CHAPTER 01 / 04
+              01 / 04
             </span>
           </div>
 
           <div className="font-mono text-[0.625rem] text-muted tracking-widest uppercase hidden sm:block">
-            HOLD &amp; DRAG OR USE ARROW KEYS TO NAVIGATE
+            SCROLL OR USE ARROW KEYS TO EXPLORE
           </div>
         </div>
       </Container>

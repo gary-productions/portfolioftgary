@@ -32,9 +32,9 @@ export const IntroGate: React.FC = () => {
     setVisible(true);
     setIntroActive(true);
 
-    // Fast progress simulator (~1.1s total)
+    // Fast progress indicator under ~1.2s
     const startTime = performance.now();
-    const duration = 1100;
+    const duration = 1000;
 
     const interval = setInterval(() => {
       const elapsed = performance.now() - startTime;
@@ -75,8 +75,8 @@ export const IntroGate: React.FC = () => {
     >
       {/* Top Header */}
       <div className="flex items-center justify-between font-mono text-[0.6875rem] text-muted tracking-widest uppercase">
-        <span>OM PAWAR // STUDIO</span>
-        <span>EXPERIENCE V2</span>
+        <span>OM PAWAR</span>
+        <span>PORTFOLIO V2</span>
       </div>
 
       {/* Center Wordmark & Action */}
@@ -85,7 +85,7 @@ export const IntroGate: React.FC = () => {
           OM PAWAR
         </h1>
         <p className="mt-3 font-mono text-xs sm:text-sm text-silver-light tracking-wider">
-          FULL-STACK DEVELOPER &bull; MERN &bull; SYSTEMS
+          FULL-STACK DEVELOPER (MERN)
         </p>
 
         {/* Progress & Enter Action */}
@@ -105,7 +105,7 @@ export const IntroGate: React.FC = () => {
               data-magnetic="true"
               className="group inline-flex items-center gap-3 border border-white/20 bg-white/[0.04] px-6 py-3 font-mono text-xs font-semibold tracking-widest text-white uppercase hover:border-white hover:bg-white hover:text-obsidian transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-silver"
             >
-              <span>{readyToEnter ? "ENTER STUDIO" : "INITIALIZING..."}</span>
+              <span>{readyToEnter ? "ENTER" : "LOADING..."}</span>
               <ArrowRight
                 size={14}
                 className="transition-transform duration-300 group-hover:translate-x-1"
@@ -119,9 +119,9 @@ export const IntroGate: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Disclaimer */}
+      {/* Bottom Note */}
       <div className="font-mono text-[0.625rem] text-muted-dark tracking-widest uppercase">
-        PREMIUM MONOCHROME &bull; 60 FPS WEBGL &bull; STRICT CONTENT INTEGRITY
+        PREMIUM MONOCHROME &bull; 3D SCROLL EXPERIENCE
       </div>
     </div>
   );

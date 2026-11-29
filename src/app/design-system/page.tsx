@@ -4,14 +4,13 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Heading } from "@/components/ui/Heading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Button } from "@/components/ui/Button";
 import { Divider } from "@/components/ui/Divider";
 import { ContextualCursor } from "@/components/ui/ContextualCursor";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ShieldCheck, Eye, Hand, Move, ExternalLink } from "lucide-react";
+import { ArrowLeft, Eye, Hand, Move, ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Design System & Tokens // Om Pawar Digital Studio",
+  title: "Design System & Tokens // Om Pawar Portfolio",
   robots: {
     index: false,
     follow: false,
@@ -41,7 +40,7 @@ export default function DesignSystemPage() {
             className="inline-flex items-center gap-2 font-mono text-meta-xs text-muted hover:text-white transition-colors"
           >
             <ArrowLeft size={14} />
-            <span>RETURN TO STUDIO</span>
+            <span>RETURN TO HOME</span>
           </Link>
         </div>
 
@@ -227,7 +226,7 @@ export default function DesignSystemPage() {
                 SECTION TITLE // Syne (Bold 700)
               </span>
               <p className="font-display text-2xl sm:text-3xl font-bold uppercase text-chrome mt-1">
-                SELECTED SYSTEMS ARCHITECTURE
+                SELECTED WORK
               </p>
             </div>
             <Divider />
@@ -245,7 +244,7 @@ export default function DesignSystemPage() {
                 TECHNICAL METADATA // JetBrains Mono (Medium 500)
               </span>
               <p className="font-mono text-xs text-silver-metallic uppercase tracking-widest mt-1">
-                VERIFIED FULL-STACK SYSTEMS &bull; THREE.JS PBR CHROME STAGE
+                MERN STACK APPLICATIONS &bull; THREE.JS PBR CHROME STAGE
               </p>
             </div>
           </div>
