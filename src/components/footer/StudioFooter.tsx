@@ -22,7 +22,7 @@ export const StudioFooter: React.FC = () => {
               </p>
             </div>
             <div className="mt-8 font-mono text-meta-xs text-muted uppercase tracking-widest">
-              <span>{siteConfig.location}</span> {"//"} <span>{heroContent.eyebrow.coordinates}</span>
+              <span>{siteConfig.location}</span>
             </div>
           </div>
 
@@ -42,14 +42,6 @@ export const StudioFooter: React.FC = () => {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="/design-system"
-                  className="text-silver-dark hover:text-white transition-colors"
-                >
-                  STYLEGUIDE / TOKENS
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -70,9 +62,6 @@ export const StudioFooter: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <div className="mt-6 pt-4 border-t border-white/[0.08] font-mono text-[0.625rem] text-muted">
-              PHASE 2 FOUNDATION // AWAITING PHASE 3 CONTENT
-            </div>
           </div>
         </div>
 

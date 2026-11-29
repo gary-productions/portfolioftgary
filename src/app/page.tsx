@@ -1,47 +1,70 @@
+"use client";
+
 import React from "react";
-import { StudioHeader } from "@/components/navigation/StudioHeader";
-import { HeroSection } from "@/sections/HeroSection";
-import { KingScrollBridge } from "@/components/ui/KingScrollBridge";
-import { CapabilitiesSection } from "@/sections/CapabilitiesSection";
-import { ProjectsSection } from "@/sections/ProjectsSection";
-import { ApproachSection } from "@/sections/ApproachSection";
-import { JourneySection } from "@/sections/JourneySection";
-import { IdentitySection } from "@/sections/IdentitySection";
-import { ContactSection } from "@/sections/ContactSection";
-import { StudioFooter } from "@/components/footer/StudioFooter";
+import dynamic from "next/dynamic";
+import { ScrollEngine } from "@/components/scroll/ScrollEngine";
+import { MinimalHUD } from "@/components/navigation/MinimalHUD";
+import { ChapterIndexOverlay } from "@/components/navigation/ChapterIndexOverlay";
+import { IntroGate } from "@/components/navigation/IntroGate";
+import { ContextualCursor } from "@/components/ui/ContextualCursor";
+import { ChapterIntro } from "@/sections/chapters/ChapterIntro";
+import { ChapterWork } from "@/sections/chapters/ChapterWork";
+import { ChapterIdentity } from "@/sections/chapters/ChapterIdentity";
+import { ChapterContact } from "@/sections/chapters/ChapterContact";
+import { StaticFallback } from "@/3d/StaticFallback";
+
+// Persistent 3D Stage — exactly one canvas mounted behind DOM, zero SSR overhead
+const Stage3D = dynamic(
+  () => import("@/3d/Stage3D").then((mod) => mod.Stage3D),
+  {
+    ssr: false,
+    loading: () => <StaticFallback priority={false} />,
+  }
+);
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen bg-obsidian">
-      {/* Studio Fixed Navigation */}
-      <StudioHeader />
+    <ScrollEngine>
+      {/* 0. Custom Contextual Liquid Cursor (Only for hover:hover & pointer:fine) */}
+      <ContextualCursor />
 
-      {/* 00. Hero Experience (Stage 3D King + Depth Typography + Slogan) */}
-      <HeroSection />
+      {/* 1. Intro Gate (One-time session gate with real enter user gesture) */}
+      <IntroGate />
 
-      {/* King Callback #2 — Scroll Bridge: atmospheric watermark fading hero → body */}
-      <KingScrollBridge />
+      {/* 2. Persistent 3D Stage (Z-0) — Stays fixed behind DOM across all chapters */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 h-full w-full pointer-events-none select-none overflow-hidden"
+      >
+        <Stage3D />
+      </div>
 
-      {/* 01. Capabilities Section */}
-      <CapabilitiesSection />
+      {/* 3. Directional Legibility Scrims (Ensures WCAG AA text contrast over 3D highlights) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-10 bg-gradient-to-r from-obsidian/85 via-obsidian/45 to-transparent lg:from-obsidian/70 lg:via-transparent select-none"
+      />
 
-      {/* 02. Selected Works Archive (Case-Study Entries) */}
-      <ProjectsSection />
+      {/* 4. Minimal HUD Navigation & Chapter Progress (Z-40) */}
+      <MinimalHUD />
 
-      {/* 03. Engineering Approach Manifesto (Chess Strategy Callback) */}
-      <ApproachSection />
+      {/* 5. Chapter Index / Table of Contents Overlay (Z-50) */}
+      <ChapterIndexOverlay />
 
-      {/* 04. Professional Journey & Chronology */}
-      <JourneySection />
+      {/* 6. Chaptered Content Structure (Real DOM sections, native scroll foundation) */}
+      <main className="relative z-20 min-h-screen">
+        {/* Chapter 01: Introduction & Signature King Presence */}
+        <ChapterIntro />
 
-      {/* 05. The Tri-Facet Identity Spread (CODE / LIFT / DOMINATE) */}
-      <IdentitySection />
+        {/* Chapter 02: Selected Systems Architecture (Verified Projects) */}
+        <ChapterWork />
 
-      {/* 06. Transmission & Commission Inquiries */}
-      <ContactSection />
+        {/* Chapter 03: The Tri-Facet Identity Ethos (CODE. LIFT. DOMINATE.) */}
+        <ChapterIdentity />
 
-      {/* Studio Footer with Closing King Seal */}
-      <StudioFooter />
-    </main>
+        {/* Chapter 04: Commission Inquiries & Direct Transmission */}
+        <ChapterContact />
+      </main>
+    </ScrollEngine>
   );
 }

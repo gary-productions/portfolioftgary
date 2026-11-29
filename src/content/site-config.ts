@@ -1,21 +1,18 @@
 import { SiteConfig } from "./types";
 
 export const siteConfig: SiteConfig = {
-  name: "OM PAWAR DIGITAL STUDIO",
+  name: "OM PAWAR",
   shortName: "OM PAWAR",
-  tagline: "Precision Engineering & Systems Architecture",
-  location: "Mumbai, India",
+  tagline: "Full-Stack Developer & Systems Architecture",
+  location: "India",
   established: "2026",
   status: {
     state: "AVAILABLE",
     label: "AVAILABLE FOR SELECTIVE COMMISSIONS",
-    description: "Open to full-stack, AI engineering, and systems development partnerships.",
+    description: "Full-stack engineering, MERN architecture, and interactive web applications.",
   },
   navigation: [
-    { label: "INDEX", href: "#hero" },
-    { label: "CAPABILITIES", href: "#capabilities" },
-    { label: "SELECTED WORKS", href: "#projects" },
-    { label: "ENGINEERING ETHOS", href: "#approach" },
+    { label: "WORK", href: "#work" },
     { label: "IDENTITY", href: "#identity" },
     { label: "CONTACT", href: "#contact" },
   ],

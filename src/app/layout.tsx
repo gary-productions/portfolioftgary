@@ -26,48 +26,51 @@ const fontMono = JetBrains_Mono({
   preload: true,
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://om-pawar-studio.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://om-pawar-studio.vercel.app"
-  ),
-  title: "OM PAWAR // DIGITAL STUDIO",
+  metadataBase: new URL(siteUrl),
+  title: "Om Pawar — Full-Stack Developer & Software Engineer",
   description:
-    "Full-Stack Software Engineer & Digital Architect. Precision in code. Discipline in training. Competition in everything. CODE. LIFT. DOMINATE.",
+    "Om Pawar is a full-stack developer specializing in modern web architecture, MERN stack systems, and high-performance interactive interfaces.",
   keywords: [
     "Om Pawar",
-    "Digital Studio",
-    "Full-Stack Engineer",
-    "Systems Architecture",
-    "Three.js",
+    "Full-Stack Developer",
+    "Software Engineer",
+    "MERN Stack",
     "Next.js",
-    "AI Systems",
+    "TypeScript",
+    "React",
+    "Three.js",
   ],
-  authors: [{ name: "Om Pawar", url: "https://ompawar.studio" }],
+  authors: [{ name: "Om Pawar", url: siteUrl }],
   creator: "Om Pawar",
   alternates: {
-    canonical: "/",
+    canonical: siteUrl,
   },
   openGraph: {
-    title: "OM PAWAR // DIGITAL STUDIO",
-    description: "Full-Stack Software Engineer & Digital Architect. CODE. LIFT. DOMINATE.",
-    url: "https://ompawar.studio",
-    siteName: "Om Pawar Digital Studio",
+    title: "Om Pawar — Full-Stack Developer & Software Engineer",
+    description:
+      "Full-stack software developer building production web applications, MERN stack systems, and interactive digital experiences.",
+    url: siteUrl,
+    siteName: "Om Pawar Portfolio",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/assets/images/king-fallback.png",
+        url: `${siteUrl}/assets/images/king-fallback.png`,
         width: 1024,
         height: 1024,
-        alt: "Signature Chrome Chess King on dark reflective floor",
+        alt: "Signature Chrome Chess King — Om Pawar Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "OM PAWAR // DIGITAL STUDIO",
-    description: "Full-Stack Software Engineer & Digital Architect. CODE. LIFT. DOMINATE.",
-    images: ["/assets/images/king-fallback.png"],
+    title: "Om Pawar — Full-Stack Developer & Software Engineer",
+    description:
+      "Full-stack software developer building production web applications, MERN stack systems, and interactive digital experiences.",
+    images: [`${siteUrl}/assets/images/king-fallback.png`],
   },
 };
 
@@ -88,21 +91,24 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Om Pawar",
-    jobTitle: "Full-Stack Software Engineer & Digital Architect",
-    url: "https://ompawar.studio",
+    jobTitle: "Full-Stack Software Developer",
+    url: siteUrl,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Mumbai",
       addressCountry: "India",
     },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "KBTCOE",
+    },
     knowsAbout: [
-      "Software Engineering",
       "Full-Stack Development",
-      "Systems Architecture",
-      "Next.js",
+      "MERN Stack",
+      "React",
+      "Node.js",
       "TypeScript",
+      "Next.js",
       "Three.js",
-      "Artificial Intelligence",
     ],
   };
 

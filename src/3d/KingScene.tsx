@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { KingModel } from "./KingModel";
 import { StudioEnvironment } from "./StudioEnvironment";
 import { ReflectiveGround } from "./ReflectiveGround";
+import { getScrollSnapshot } from "@/lib/scrollStore";
 
 interface KingSceneProps {
   reducedMotion?: boolean;
@@ -13,13 +14,12 @@ interface KingSceneProps {
 
 export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) => {
   const kingGroupRef = useRef<THREE.Group>(null);
-  const [scrollY, setScrollY] = useState(0);
   const { viewport } = useThree();
 
   // Responsive offset: on desktop, place king in the right portion to balance the editorial headlines;
   // on tablet/mobile, center it cleanly with headroom below the fixed header.
   const isDesktop = viewport.width > 7.5;
-  const targetXOffset = isDesktop ? 1.5 : 0;
+  const targetXOffset = isDesktop ? 1.4 : 0;
   const targetYOffset = isDesktop ? -0.15 : -0.1;
   const targetScale = isDesktop ? 0.84 : Math.min(viewport.width / 9.2, 0.72);
 
@@ -32,24 +32,18 @@ export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) =
       mouse.current.targetY = -(e.clientY / innerHeight) * 2 + 1;
     };
 
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
   useFrame((state, delta) => {
     if (!kingGroupRef.current) return;
 
     if (!reducedMotion) {
-      // Smooth spring damping for pointer parallax
+      // 1. Direct transient readout from global scroll store (ZERO React re-renders)
+      const { globalProgress, scrollVelocity } = getScrollSnapshot();
+
+      // 2. Smooth spring damping for pointer parallax
       mouse.current.x = THREE.MathUtils.lerp(
         mouse.current.x,
         mouse.current.targetX,
@@ -61,21 +55,23 @@ export const KingScene: React.FC<KingSceneProps> = ({ reducedMotion = false }) =
         delta * 2.5
       );
 
-      // Controlled subtle idle rotation & breathing oscillation
+      // 3. Controlled subtle idle oscillation + scroll progress rotation (Phase 1 plumbing proof)
       const time = state.clock.getElapsedTime();
-      const idleRotation = Math.sin(time * 0.35) * 0.08;
+      const idleRotation = Math.sin(time * 0.3) * 0.05;
+      const scrollRotation = globalProgress * Math.PI * 1.5;
 
-      // Combine idle with mouse parallax
-      kingGroupRef.current.rotation.y = idleRotation + mouse.current.x * 0.25;
-      kingGroupRef.current.rotation.x = -mouse.current.y * 0.12;
+      kingGroupRef.current.rotation.y = idleRotation + scrollRotation + mouse.current.x * 0.2;
+      kingGroupRef.current.rotation.x = -mouse.current.y * 0.1;
 
-      // Scroll-linked transition: subtle scale and rotation recede as user leaves hero
-      const scrollFactor = Math.min(scrollY / 800, 1);
-      kingGroupRef.current.position.y = targetYOffset - scrollFactor * 0.6;
-      kingGroupRef.current.position.z = -scrollFactor * 1.8;
-      const currentScale = targetScale * (1 - scrollFactor * 0.12);
-      kingGroupRef.current.scale.set(currentScale, currentScale, currentScale);
+      // Subtle dynamic reaction to scroll velocity
+      const velocityTilt = Math.min(Math.max(scrollVelocity * 0.001, -0.1), 0.1);
+      kingGroupRef.current.rotation.z = -velocityTilt;
+
+      // Vertical position and scale
       kingGroupRef.current.position.x = targetXOffset;
+      kingGroupRef.current.position.y = targetYOffset;
+      kingGroupRef.current.position.z = 0;
+      kingGroupRef.current.scale.set(targetScale, targetScale, targetScale);
     } else {
       // Reduced motion: static dignified frontal pose
       kingGroupRef.current.rotation.set(0, 0, 0);

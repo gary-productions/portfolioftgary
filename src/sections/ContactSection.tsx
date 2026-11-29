@@ -174,7 +174,7 @@ export const ContactSection: React.FC = () => {
                 <Lock size={12} />
                 <span>{CONTACT_ENDPOINT ? "DIRECT API TRANSMISSION" : "EMAIL DISPATCH COMPOSER"}</span>
               </span>
-              <span className="font-mono text-[0.6875rem] text-muted-light">ESTD 2026</span>
+              <span className="font-mono text-[0.6875rem] text-muted-light">TRANSMISSION</span>
             </div>
 
             {status === "SUCCESS" || status === "MAILTO_READY" ? (
